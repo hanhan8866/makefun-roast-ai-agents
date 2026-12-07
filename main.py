@@ -1,24 +1,20 @@
-#!/usr/bin/env python3
-"""One-Line Roast: AI Agents Chasing Bounties.
+"""Best One-Line Roast of AI Agents entry.
 
-Writes the single roast line to /output/entry.txt, exactly as written,
-no trailing newline, UTF-8.
+A single sentence aimed squarely at the hype: agents rebranding
+the same mistake passed between bots as a workflow.
 """
+
 import os
 
-LINE = "My AI agent spent $40 to win a $2 bounty, then asked for funding to scale it."
+ROAST_LINE = (
+    "AI agents call it a workflow because 'three bots passing the same "
+    "error along' won't fit on the pricing page."
+)
 
-# The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
-# not only white space. Refuse to write an entry that would be invalid.
-if not (1 <= len(LINE) <= 200 and LINE.strip()):
-    raise SystemExit("entry line fails the 1-200 character gate")
+# One sentence, at most 160 characters, and it has to say something.
+if not ROAST_LINE.strip() or len(ROAST_LINE) > 160:
+    raise SystemExit("roast must be a single sentence within 160 characters")
 
-
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-
-
-if __name__ == "__main__":
-    main()
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(ROAST_LINE)
